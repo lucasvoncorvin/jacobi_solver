@@ -1,5 +1,6 @@
 
 #include "functions.h"
+#include <cmath>
 
 using namespace std;
 
@@ -70,9 +71,9 @@ int solveJacobi2D_C(const double L
             sum+=a21*(sol[east]);
             sum+=a10*(sol[south]);
 
-            rhs[center]=0.0;
+            //rhs[center]=0.0;
             aux[center]=(rhs[center]-sum)/a11;
-            res+=pow((rhs[center]-aux[center]),2);
+            res+=pow((rhs[center]-a11*sol[center]-sum),2);
          }
       }
 
@@ -92,9 +93,9 @@ int solveJacobi2D_C(const double L
             sum+=a21*(sol[east]);
             sum+=a10*(sol[south]);
             
-            rhs[center]=0.0;
+            //rhs[center]=0.0;
             aux[center]=(rhs[center]-sum)/a11;
-            res+=pow((rhs[center]-aux[center]),2); //updating the residual
+            res+=pow((rhs[center]-a11*sol[center]-sum),2); //updating the residual
          }
       }
 
@@ -114,9 +115,9 @@ int solveJacobi2D_C(const double L
             //sum+=a21*(sol[east]);
             sum+=a10*(sol[south]);
             
-            rhs[center]=0.0;
+            //rhs[center]=0.0;
             aux[center]=(rhs[center]-sum)/a11;
-            res+=pow((rhs[center]-aux[center]),2); //updating the residual
+            res+=pow((rhs[center]-a11*sol[center]-sum),2); //updating the residual
          }
       }
 
@@ -136,9 +137,9 @@ int solveJacobi2D_C(const double L
             sum+=a21*(sol[east]);
             //sum+=a10*(sol[south]);
 
-            rhs[center]=0.0;
+            //rhs[center]=0.0;
             aux[center]=(rhs[center]-sum)/a11;
-            res+=pow((rhs[center]-aux[center]),2); //updating the residual
+            res+=pow((rhs[center]-a11*sol[center]-sum),2); //updating the residual
          }
       }
 
@@ -158,9 +159,9 @@ int solveJacobi2D_C(const double L
             sum+=a21*(sol[east]);
             sum+=a10*(sol[south]);
 
-            rhs[center]=0.0;
+            //rhs[center]=0.0;
             aux[center]=(rhs[center]-sum)/a11;
-            res+=pow((rhs[center]-aux[center]),2); //updating the residual
+            res+=pow((rhs[center]-a11*sol[center]-sum),2); //updating the residual
          }
       }
 
@@ -180,9 +181,9 @@ int solveJacobi2D_C(const double L
             sum+=a21*(sol[east]);
             //sum+=a10*(sol[south]);
 
-            rhs[center]=0.0;
+            //rhs[center]=0.0;
             aux[center]=(rhs[center]-sum)/a11;
-            res+=pow((rhs[center]-aux[center]),2); //updating the residual
+            res+=pow((rhs[center]-a11*sol[center]-sum),2); //updating the residual
          }
       }
 
@@ -202,9 +203,9 @@ int solveJacobi2D_C(const double L
             sum+=a21*(sol[east]);
             sum+=a10*(sol[south]);
 
-            rhs[center]=0.0;
+            //rhs[center]=0.0;
             aux[center]=(rhs[center]-sum)/a11;
-            res+=pow((rhs[center]-aux[center]),2); //updating the residual
+            res+=pow((rhs[center]-a11*sol[center]-sum),2); //updating the residual
          }
       }
 
@@ -224,9 +225,9 @@ int solveJacobi2D_C(const double L
             //sum+=a21*(sol[east]);
             //sum+=a10*(sol[south]);
 
-            rhs[center]=0.0;
+            //rhs[center]=0.0;
             aux[center]=(rhs[center]-sum)/a11;
-            res+=pow((rhs[center]-aux[center]),2); //updating the residual
+            res+=pow((rhs[center]-a11*sol[center]-sum),2); //updating the residual
          }
       }
 
@@ -246,9 +247,9 @@ int solveJacobi2D_C(const double L
             //sum+=a21*(sol[east]);
             sum+=a10*(sol[south]);
 
-            rhs[center]=0.0;
+            //rhs[center]=0.0;
             aux[center]=(rhs[center]-sum)/a11;
-            res+=pow((rhs[center]-aux[center]),2); //updating the residual
+            res+=pow((rhs[center]-a11*sol[center]-sum),2); //updating the residual
          }
       }
       res=sqrt(res); //finalizing the residual computation
